@@ -1,0 +1,35 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+<h3>{{ profile_user.username }}</h3>
+
+<p><strong>Followers:</strong> {{ followers_count }}</p>
+<p><strong>Following:</strong> {{ following_count }}</p>
+
+{% if user.is_authenticated and user != profile_user %}
+    <form action="{% url 'follow_toggle' profile_user.username %}" method="POST">
+        {% csrf_token %}
+        <button class="btn btn-primary">
+            {% if is_following %}Unfollow{% else %}Follow{% endif %}
+        </button>
+    </form>
+{% endif %}
+
+
+<hr>
+
+<h4>Posts by {{ profile_user.username }}</h4>
+
+{% for post in posts %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p class="card-text">{{ post.content }}</p>
+            <p class="card-text"><small class="text-muted">{{ post.timestamp }}</small></p>
+        </div>
+    </div>
+{% empty %}
+    <p>No posts yet.</p>
+{% endfor %}
+
+{% endblock %}
